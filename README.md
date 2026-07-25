@@ -1,11 +1,11 @@
-# MERN Stack Hackathon Starter
+# Hackathon Starter — React + Express + Supabase
 
-This is a complete MERN stack starter template designed for quick hackathon setups. It uses a monorepo-style structure, meaning both the frontend and backend are housed within the same repository.
+This is a full-stack starter template designed for quick hackathon setups. It uses a monorepo-style structure with a React frontend and Express backend connected to Supabase (PostgreSQL).
 
 ## Features
 - **Frontend**: React, Vite, Tailwind CSS, React Router DOM, Axios, React Icons
-- **Backend**: Node.js, Express, MongoDB, Mongoose, JSON Web Token (JWT), bcryptjs
-- **Tooling**: Concurrently (run both client and server simultaneously), Nodemon
+- **Backend**: Node.js, Express, Supabase (PostgreSQL), Telegram Bot OTP Auth
+- **Tooling**: Nodemon
 
 ## Folder Structure
 ```
@@ -14,28 +14,20 @@ hack-ssf/
 │   ├── src/
 │   │   ├── components/     # Reusable components
 │   │   ├── pages/          # Full page views
-│   │   ├── layouts/        # Layout wrappers
-│   │   ├── hooks/          # Custom React hooks
 │   │   ├── services/       # API services (Axios)
-│   │   ├── utils/          # Utility functions
-│   │   ├── assets/         # Static assets
-│   │   ├── context/        # React Context providers
-│   │   └── routes/         # Routing logic
+│   │   └── ...
 ├── server/                 # Node.js + Express backend
-│   ├── config/             # Configuration (e.g. database connection)
-│   ├── controllers/        # Route controllers
-│   ├── middleware/         # Custom Express middleware
-│   ├── models/             # Mongoose schemas/models
+│   ├── config/             # Supabase client configuration
 │   ├── routes/             # Express routes
-│   └── utils/              # Utility functions
-├── .gitignore              # Root gitignore
+│   └── server.js           # Entry point
+├── .gitignore
 └── README.md
 ```
 
 ## Quick Start
 
 ### 1. Install Dependencies
-You must install dependencies for the client and server separately.
+Install dependencies for the client and server separately.
 
 **Frontend:**
 ```bash
@@ -49,16 +41,30 @@ cd server
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. Set Up Supabase
+1. Create a project at [supabase.com](https://supabase.com).
+2. Go to **SQL Editor** and run:
+```sql
+CREATE TABLE users (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  telegram_id TEXT NOT NULL UNIQUE,
+  otp TEXT,
+  otp_expiry TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+### 3. Configure Environment Variables
 Inside the `server/` folder, create a `.env` file based on `.env.example`:
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/hackathon
-JWT_SECRET=your_jwt_secret_key_here
+SUPABASE_URL=https://your-project-id.supabase.co
+SUPABASE_ANON_KEY=your-anon-key-here
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
 ```
 
-### 3. Run the Development Servers
-You will need to open two terminal windows to run both servers independently.
+### 4. Run the Development Servers
+Open two terminal windows:
 
 **Terminal 1 (Frontend):**
 ```bash
