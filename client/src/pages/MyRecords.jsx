@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FiUploadCloud, FiFileText, FiDroplet, FiActivity, FiLink } from 'react-icons/fi';
 import { BsQrCode } from 'react-icons/bs';
 import StatCard from '../components/dashboard/StatCard';
@@ -25,6 +26,7 @@ const dummyRecords = [
 ];
 
 const MyRecords = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeDate, setActiveDate] = useState('Any Time');
@@ -52,7 +54,10 @@ const MyRecords = () => {
           <p className="text-slate-500 max-w-xl">Manage, organize, search and securely share all your healthcare documents.</p>
         </div>
         <div className="flex gap-3">
-          <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all">
+          <button 
+            onClick={() => navigate('/dashboard/upload')}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all"
+          >
             <FiUploadCloud /> <span className="hidden sm:inline">Upload Record</span>
           </button>
           <button className="flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium px-5 py-2.5 rounded-xl shadow-sm transition-all">
