@@ -27,19 +27,25 @@ const RecordPreviewDrawer = ({ record, isOpen, onClose }) => {
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-6">
-          {/* Document Visual Preview Mockup */}
-          <div className="w-full aspect-[1/1.4] bg-slate-100 rounded-xl border border-slate-200 mb-6 flex flex-col items-center justify-center p-8 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
-            <FiFileText className="text-6xl text-slate-300 mb-4" />
-            <div className="w-3/4 h-2 bg-slate-200 rounded-full mb-3"></div>
-            <div className="w-full h-2 bg-slate-200 rounded-full mb-3"></div>
-            <div className="w-5/6 h-2 bg-slate-200 rounded-full mb-3"></div>
-            <div className="w-2/3 h-2 bg-slate-200 rounded-full"></div>
+          {/* Document Visual Preview */}
+          <div className="w-full aspect-[1/1.4] bg-slate-100 rounded-xl border border-slate-200 mb-6 flex flex-col items-center justify-center relative overflow-hidden group">
+            {record.fileUrl && (record.fileUrl.endsWith('.jpg') || record.fileUrl.endsWith('.jpeg') || record.fileUrl.endsWith('.png') || (record.raw && record.raw.fileType && record.raw.fileType.startsWith('image/'))) ? (
+              <img src={record.fileUrl} alt={record.name} className="w-full h-full object-contain" />
+            ) : (
+              <>
+                <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
+                <FiFileText className="text-6xl text-slate-300 mb-4" />
+                <div className="w-3/4 h-2 bg-slate-200 rounded-full mb-3"></div>
+                <div className="w-full h-2 bg-slate-200 rounded-full mb-3"></div>
+                <div className="w-5/6 h-2 bg-slate-200 rounded-full mb-3"></div>
+                <div className="w-2/3 h-2 bg-slate-200 rounded-full"></div>
+              </>
+            )}
             
             <div className="absolute inset-0 bg-slate-900/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
-              <button className="bg-white text-slate-800 font-semibold px-4 py-2 rounded-lg shadow-lg hover:scale-105 transition-transform">
+              <a href={record.fileUrl} target="_blank" rel="noopener noreferrer" className="bg-white text-slate-800 font-semibold px-4 py-2 rounded-lg shadow-lg hover:scale-105 transition-transform">
                 View Full Page
-              </button>
+              </a>
             </div>
           </div>
 

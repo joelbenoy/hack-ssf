@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import MyRecords from './pages/MyRecords';
+import ShareView from './pages/ShareView';
 
 // Wrapper for dashboard routes
 const DashboardLayout = () => (
@@ -26,6 +27,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/share/:token" element={<ShareView />} />
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="records" element={<MyRecords />} />
@@ -35,5 +37,6 @@ function App() {
     </Router>
   );
 }
+
 
 export default App;
