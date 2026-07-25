@@ -28,18 +28,26 @@ hack-ssf/
 │   ├── models/             # Mongoose schemas/models
 │   ├── routes/             # Express routes
 │   └── utils/              # Utility functions
-├── package.json            # Root configuration for concurrently
+├── .gitignore              # Root gitignore
 └── README.md
 ```
 
 ## Quick Start
 
 ### 1. Install Dependencies
-To install dependencies for both the root, client, and server simultaneously, run:
+You must install dependencies for the client and server separately.
+
+**Frontend:**
 ```bash
-npm run install-all
+cd client
+npm install
 ```
-*(Alternatively, you can navigate to `client/` and `server/` and run `npm install` in each).*
+
+**Backend:**
+```bash
+cd server
+npm install
+```
 
 ### 2. Configure Environment Variables
 Inside the `server/` folder, create a `.env` file based on `.env.example`:
@@ -49,9 +57,18 @@ MONGO_URI=mongodb://127.0.0.1:27017/hackathon
 JWT_SECRET=your_jwt_secret_key_here
 ```
 
-### 3. Run the Development Server
-From the root directory, you can start both the React frontend and the Express backend simultaneously:
+### 3. Run the Development Servers
+You will need to open two terminal windows to run both servers independently.
+
+**Terminal 1 (Frontend):**
 ```bash
+cd client
+npm run dev
+```
+
+**Terminal 2 (Backend):**
+```bash
+cd server
 npm run dev
 ```
 
