@@ -16,7 +16,7 @@ const CallToAction = () => {
               Take Control of Your Medical Records
             </h2>
             <p className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              Join thousands of patients who trust MediVault to keep their healthcare data organized, secure, and always accessible.
+              Join thousands of patients who trust CareQR to keep their healthcare data organized, secure, and always accessible.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

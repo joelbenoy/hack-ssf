@@ -17,7 +17,7 @@ const WhyChoose = () => {
                 Your health data belongs to you.
               </h2>
               <p className="text-lg text-slate-300 font-medium mb-8">
-                Hospitals lock your data in silos. MediVault gives the power back to the patient. By centralizing your records, you ensure that every doctor has the full picture, leading to better diagnoses and fewer repeated tests.
+                Hospitals lock your data in silos. CareQR gives the power back to the patient. By centralizing your records, you ensure that every doctor has the full picture, leading to better diagnoses and fewer repeated tests.
               </p>
               
               <div className="grid grid-cols-2 gap-6">
@@ -32,19 +32,9 @@ const WhyChoose = () => {
               </div>
             </div>
 
-            {/* Abstract Visual */}
+            {/* Custom Transparent Image */}
             <div className="flex justify-center md:justify-end">
-              <div className="relative w-64 h-64 md:w-80 md:h-80">
-                <div className="absolute inset-0 border-2 border-slate-700 rounded-full animate-[spin_20s_linear_infinite]"></div>
-                <div className="absolute inset-4 border-2 border-blue-500/50 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-                <div className="absolute inset-8 border-2 border-purple-500/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-2xl rotate-12">
-                    <span className="text-4xl font-black text-slate-900">MV</span>
-                  </div>
-                </div>
-              </div>
+              <img src="/custom-image.png" alt="Feature Graphic" className="w-full max-w-sm object-contain" />
             </div>
 
           </div>

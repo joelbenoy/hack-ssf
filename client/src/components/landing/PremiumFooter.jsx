@@ -1,5 +1,5 @@
 import React from 'react';
-import { BsHeartPulseFill } from 'react-icons/bs';
+import { BsQrCode } from 'react-icons/bs';
 import { FiTwitter, FiGithub, FiLinkedin } from 'react-icons/fi';
 
 const FooterLink = ({ href, children }) => (
@@ -20,9 +20,9 @@ const PremiumFooter = () => {
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
               <div className="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md">
-                <BsHeartPulseFill className="text-lg" />
+                <BsQrCode className="text-lg" />
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-white">MediVault<span className="text-blue-500">.</span></span>
+              <span className="text-xl font-extrabold tracking-tight text-white">CareQR<span className="text-blue-500">.</span></span>
             </div>
             <p className="text-slate-400 font-medium text-sm max-w-sm mb-6 leading-relaxed">
               The patient-owned digital medical record platform. Secure, encrypted, and designed to put you back in control of your health data.
@@ -68,7 +68,7 @@ const PremiumFooter = () => {
 
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm font-medium">
-            © {new Date().getFullYear()} MediVault Inc. Built for the Hackathon.
+            © {new Date().getFullYear()} CareQR Inc. Built for the Hackathon.
           </p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>

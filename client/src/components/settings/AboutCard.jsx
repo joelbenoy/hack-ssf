@@ -16,7 +16,7 @@ const AboutCard = () => {
         <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-3xl mb-4 shadow-lg shadow-blue-500/30">
           <BsHeartPulse />
         </div>
-        <h2 className="text-xl font-bold text-slate-800">MediVault Chat</h2>
+        <h2 className="text-xl font-bold text-slate-800">CareQR</h2>
         <p className="text-sm font-medium text-slate-500 mt-1">Version 1.0.0 (Build 2026.07)</p>
       </div>
       
@@ -30,7 +30,7 @@ const AboutCard = () => {
       <div className="mt-8 text-center">
         <p className="text-xs text-slate-400 font-medium">
           Built with care for patient privacy. <br/>
-          © 2026 MediVault. All rights reserved.
+          © 2026 CareQR. All rights reserved.
         </p>
       </div>
     </div>

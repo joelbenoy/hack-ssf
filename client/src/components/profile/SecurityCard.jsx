@@ -37,7 +37,7 @@ const SecurityCard = () => {
         <SecuritySetting 
           icon={FiSmartphone}
           title="Connected Devices"
-          description="Manage the devices that are currently logged into your MediVault account."
+          description="Manage the devices that are currently logged into your CareQR account."
           actionText="Manage Devices"
         />
         <SecuritySetting 

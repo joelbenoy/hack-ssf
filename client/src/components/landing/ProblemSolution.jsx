@@ -50,7 +50,7 @@ const ProblemSolution = () => {
             <div className="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-lg shadow-blue-500/30 relative z-10">
               <FiCheckCircle />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-4 relative z-10">The MediVault Way</h3>
+            <h3 className="text-2xl font-bold text-slate-900 mb-4 relative z-10">The CareQR Way</h3>
             <ul className="space-y-4 relative z-10">
               <li className="flex items-start gap-3">
                 <span className="text-blue-600 font-bold mt-1">✓</span>

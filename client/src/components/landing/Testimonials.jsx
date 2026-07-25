@@ -44,7 +44,7 @@ const Testimonials = () => {
             colorClass="bg-blue-500"
           />
           <TestimonialCard 
-            quote="As a physician, getting a complete, organized medical history from a new patient is rare. MediVault makes my job significantly easier and prevents redundant testing."
+            quote="As a physician, getting a complete, organized medical history from a new patient is rare. CareQR makes my job significantly easier and prevents redundant testing."
             author="Dr. Arvind Patel"
             role="Cardiologist"
             initials="AP"

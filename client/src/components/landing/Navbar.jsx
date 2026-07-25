@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
-import { BsHeartPulseFill } from 'react-icons/bs';
-import { useNavigate } from 'react-router-dom';
+import { FiMenu, FiX, FiUser } from 'react-icons/fi';
+import { BsQrCode } from 'react-icons/bs';
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const { isAuthenticated, logout, user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,6 +17,11 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -25,9 +32,9 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
           <div className="w-8 h-8 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-md">
-            <BsHeartPulseFill className="text-lg" />
+            <BsQrCode className="text-lg" />
           </div>
-          <span className="text-xl font-extrabold tracking-tight text-slate-900">MediVault<span className="text-blue-600">.</span></span>
+          <span className="text-xl font-extrabold tracking-tight text-slate-900">CareQR<span className="text-blue-600">.</span></span>
         </div>
 
         {/* Desktop Menu */}
@@ -39,10 +46,26 @@ const Navbar = () => {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-4">
-          <button onClick={() => navigate('/login')} className="text-sm font-bold text-slate-700 hover:text-slate-900 transition-colors">Log In</button>
-          <button onClick={() => navigate('/login')} className="px-5 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-blue-600 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
-            Get Started
-          </button>
+          {isAuthenticated ? (
+            <>
+              <Link to="/dashboard" className="text-sm font-bold text-slate-700 hover:text-blue-600 transition-colors">
+                Dashboard
+              </Link>
+              <Link to="/dashboard/profile" className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 hover:bg-blue-100 transition-colors">
+                <FiUser />
+              </Link>
+              <button onClick={handleLogout} className="px-5 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-slate-800 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <button onClick={() => navigate('/login')} className="text-sm font-bold text-slate-700 hover:text-slate-900 transition-colors">Log In</button>
+              <button onClick={() => navigate('/register')} className="px-5 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-blue-600 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+                Get Started
+              </button>
+            </>
+          )}
         </div>
 
         {/* Mobile Toggle */}
@@ -59,8 +82,17 @@ const Navbar = () => {
           <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-lg font-bold text-slate-700">How it Works</a>
           <a href="#security" onClick={() => setMobileMenuOpen(false)} className="text-lg font-bold text-slate-700">Security</a>
           <hr className="border-slate-100 my-2" />
-          <button onClick={() => navigate('/login')} className="w-full py-3 bg-slate-100 text-slate-800 font-bold rounded-xl">Log In</button>
-          <button onClick={() => navigate('/login')} className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md">Get Started</button>
+          {isAuthenticated ? (
+            <>
+              <button onClick={() => { setMobileMenuOpen(false); navigate('/dashboard'); }} className="w-full py-3 bg-blue-50 text-blue-700 font-bold rounded-xl border border-blue-100">Dashboard</button>
+              <button onClick={() => { setMobileMenuOpen(false); handleLogout(); }} className="w-full py-3 bg-slate-100 text-slate-800 font-bold rounded-xl">Logout</button>
+            </>
+          ) : (
+            <>
+              <button onClick={() => { setMobileMenuOpen(false); navigate('/login'); }} className="w-full py-3 bg-slate-100 text-slate-800 font-bold rounded-xl">Log In</button>
+              <button onClick={() => { setMobileMenuOpen(false); navigate('/register'); }} className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md">Get Started</button>
+            </>
+          )}
         </div>
       )}
     </nav>

@@ -43,7 +43,7 @@ const FAQAccordion = () => {
         <div className="bg-white rounded-[2rem] p-8 md:p-12 border border-slate-200 shadow-sm">
           <FAQItem 
             question="Is my medical data secure?"
-            answer="Absolutely. MediVault uses client-side encryption. This means your files are encrypted on your device before they are uploaded to our servers. We do not have the encryption keys and cannot read your data."
+            answer="Absolutely. CareQR uses client-side encryption. This means your files are encrypted on your device before they are uploaded to our servers. We do not have the encryption keys and cannot read your data."
           />
           <FAQItem 
             question="How do doctors view my records?"

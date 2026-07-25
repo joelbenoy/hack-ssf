@@ -21,7 +21,7 @@ const FeaturesGrid = () => {
             Everything you need to <br/> manage your health.
           </h2>
           <p className="text-lg text-slate-500 font-medium">
-            MediVault replaces your physical folders, scattered PDFs, and messy photo albums with a single, intelligent platform.
+            CareQR replaces your physical folders, scattered PDFs, and messy photo albums with a single, intelligent platform.
           </p>
         </div>
 

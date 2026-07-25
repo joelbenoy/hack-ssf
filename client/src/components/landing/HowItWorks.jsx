@@ -25,7 +25,7 @@ const HowItWorks = () => {
             From chaos to clarity in 3 steps.
           </h2>
           <p className="text-lg text-slate-500 font-medium">
-            Getting started with MediVault is effortless. You don't need to be tech-savvy to take control of your health.
+            Getting started with CareQR is effortless. You don't need to be tech-savvy to take control of your health.
           </p>
         </div>
 

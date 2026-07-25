@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiCheckCircle } from 'react-icons/fi';
 
-const WhyMediVault = () => {
+const WhyCareQR = () => {
   const benefits = [
     'Patient-owned records',
     'Secure cloud storage',
@@ -52,10 +52,10 @@ const WhyMediVault = () => {
           {/* Content Right */}
           <div>
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl mb-6">
-              Why choose MediVault?
+              Why choose CareQR?
             </h2>
             <p className="text-lg text-slate-500 mb-8 leading-relaxed">
-              We believe that your health data belongs to you. MediVault was built to break down the silos between hospitals and give you complete control over your medical history, without compromising on security or ease of use.
+              We believe that your health data belongs to you. CareQR was built to break down the silos between hospitals and give you complete control over your medical history, without compromising on security or ease of use.
             </p>
             
             <ul className="space-y-4">
@@ -76,4 +76,4 @@ const WhyMediVault = () => {
   );
 };
 
-export default WhyMediVault;
+export default WhyCareQR;

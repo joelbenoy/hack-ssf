@@ -11,7 +11,7 @@ const Footer = () => {
               <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-lg font-bold">
                 M
               </div>
-              <span className="font-bold text-xl text-slate-900 tracking-tight">MediVault</span>
+              <span className="font-bold text-xl text-slate-900 tracking-tight">CareQR</span>
             </div>
             <p className="text-slate-500 text-sm mb-6 leading-relaxed">
               Your patient-owned digital medical record platform. Store, organize, and share your healthcare documents securely.
@@ -62,7 +62,7 @@ const Footer = () => {
         
         <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-slate-400 text-sm">
-            &copy; {new Date().getFullYear()} MediVault Chat. All rights reserved.
+            &copy; {new Date().getFullYear()} CareQR. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-slate-400 text-sm">
             Built for Hackathon 2026
