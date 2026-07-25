@@ -10,12 +10,22 @@ const categoryConfig = {
   'Scan': { icon: FiImage, color: 'text-rose-600', bg: 'bg-rose-50', border: 'border-rose-100' }
 };
 
-const RecordCard = ({ record, onPreview, onDelete }) => {
+const RecordCard = ({ record, onPreview, onDelete, isSelected, onToggleSelect, onShare }) => {
   const config = categoryConfig[record.category] || categoryConfig['Prescription'];
   const Icon = config.icon;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group relative">
+    <div className={`bg-white rounded-2xl border ${isSelected ? 'border-blue-500 ring-2 ring-blue-500/10 shadow-md shadow-blue-500/5' : 'border-slate-200'} shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group relative`}>
+      {/* Selection Checkbox */}
+      <div className="absolute top-4 left-4 z-20">
+        <input 
+          type="checkbox" 
+          checked={isSelected}
+          onChange={() => onToggleSelect(record.id)}
+          className="w-5 h-5 text-blue-600 bg-white border-slate-300 rounded-lg focus:ring-blue-500 cursor-pointer transition-all hover:scale-105"
+        />
+      </div>
+
       {/* Decorative gradient blur */}
       <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full blur-2xl opacity-0 group-hover:opacity-40 transition-opacity ${config.bg} mix-blend-multiply`}></div>
       
@@ -64,6 +74,7 @@ const RecordCard = ({ record, onPreview, onDelete }) => {
           <FiDownload className="text-lg" />
         </button>
         <button 
+          onClick={() => onShare(record.id)}
           className="py-3 flex items-center justify-center text-slate-500 hover:text-green-600 hover:bg-green-50 transition-colors"
           title="Share"
         >

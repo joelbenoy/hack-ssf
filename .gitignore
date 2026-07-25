@@ -125,3 +125,7 @@ client/*.local
 *.njsproj
 *.sln
 *.sw?
+
+# Uploads & Large OCR binaries
+server/uploads/
+*.traineddata

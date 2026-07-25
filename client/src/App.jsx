@@ -17,6 +17,7 @@ import CategoryDetails from './pages/CategoryDetails';
 import Search from './pages/Search';
 import ShareCenter from './pages/ShareCenter';
 import SharedRecordView from './pages/SharedRecordView';
+import ShareView from './pages/ShareView';
 import ActivityHistory from './pages/ActivityHistory';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
@@ -46,6 +47,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/shared/:shareId" element={<SharedRecordView />} />
+          <Route path="/share/:token" element={<ShareView />} />
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="records" element={<MyRecords />} />
@@ -64,5 +66,6 @@ function App() {
     </AuthProvider>
   );
 }
+
 
 export default App;
